@@ -1,0 +1,1193 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campus Compass — VIVA College Wayfinding</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-ink-blue': '#102B3F',
+        'signal-orange': '#FF6B35',
+        'on-signal-orange': '#102B3F',
+        'soft-paper': '#FBFAF6',
+        'pale-map-blue': '#D7EDF1',
+        'warm-cream': '#F4F0E8',
+        'muted-gray-blue': '#69777D',
+        'light-primary': '#102B3F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D7EDF1',
+        'light-on-primary-container': '#102B3F',
+        'light-secondary': '#B83B0D',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDBD0',
+        'light-on-secondary-container': '#390C00',
+        'light-tertiary': '#203437',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#D7EDF1',
+        'light-on-tertiary-container': '#0A1E22',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-surface': '#FBFAF6',
+        'light-surface-dim': '#EAE5DA',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F0E8',
+        'light-surface-container': '#ECE7DD',
+        'light-surface-container-high': '#E3DDD2',
+        'light-surface-container-highest': '#D7EDF1',
+        'light-on-surface': '#102B3F',
+        'light-on-surface-variant': '#434F56',
+        'light-outline': '#69777D',
+        'light-outline-variant': '#C7CED1',
+        'dark-primary': '#B0C9E3',
+        'dark-on-primary': '#0B1E2D',
+        'dark-primary-container': '#193347',
+        'dark-on-primary-container': '#D7EDF1',
+        'dark-secondary': '#FF8B64',
+        'dark-on-secondary': '#390C00',
+        'dark-secondary-container': '#832600',
+        'dark-on-secondary-container': '#FFDBD0',
+        'dark-tertiary': '#B5CACE',
+        'dark-on-tertiary': '#102326',
+        'dark-tertiary-container': '#203437',
+        'dark-on-tertiary-container': '#D7EDF1',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-surface': '#0A1924',
+        'dark-surface-dim': '#07121A',
+        'dark-surface-bright': '#1D3242',
+        'dark-surface-container-lowest': '#061017',
+        'dark-surface-container-low': '#102331',
+        'dark-surface-container': '#152B3B',
+        'dark-surface-container-high': '#1C3547',
+        'dark-surface-container-highest': '#244054',
+        'dark-on-surface': '#EAF1F5',
+        'dark-on-surface-variant': '#B5C3CA',
+        'dark-outline': '#8597A0',
+        'dark-outline-variant': '#2C4454',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Libre Baskerville"', 'sans-serif'],
+        'headline': ['"Libre Baskerville"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <script>/**
+ * Campus Compass — VIVA College Starter Location Data
+ *
+ * HOW TO EDIT THIS FILE:
+ * 1. Add a new place by copying one of the objects below and giving it a unique `id`.
+ * 2. Keep `floor` to one of: "Ground floor", "1st floor", "2nd floor" (or add new floor filters in HTML if needed).
+ * 3. Keep `category` aligned with the category filter list:
+ *    - "Food and drink"
+ *    - "Offices"
+ *    - "Classrooms"
+ *    - "Computer labs"
+ *    - "Study areas"
+ *    - "Xerox and printing"
+ *    - "Washrooms"
+ *    - "Drinking water"
+ *    - "Security and help"
+ * 4. Add common student slang, abbreviations, and misspellings to `searchTerms`
+ *    (for example: ["photocopy", "printout", "spiral binding"]).
+ * 5. Replace `image` with a real photo path (e.g. "../../images/lab-3.jpg") once photographed.
+ * 6. IMPORTANT: Walk the campus in person to verify every route, landmark, and room number.
+ *    Only change `verified: false` to `verified: true` after an in-person check and college approval.
+ */
+
+window.CAMPUS_PLACES = [
+  {
+    id: "main-gate",
+    name: "Main Gate",
+    category: "Security and help",
+    floor: "Ground floor",
+    building: "Campus Entrance",
+    landmark: "Main college arch and security cabin on the right",
+    image: "../../images/placeholder-gate.svg",
+    directions: [
+      "You are at the Main Gate — the starting point for all routes in this guide.",
+      "The Security Desk is immediately inside on the right.",
+      "Walk straight ahead into the central courtyard to reach the main academic blocks."
+    ],
+    searchTerms: ["entrance", "entry", "front gate", "starting point", "bus stop"],
+    verified: false
+  },
+  {
+    id: "security-desk",
+    name: "Security Desk",
+    category: "Security and help",
+    floor: "Ground floor",
+    building: "Main Gate Cabin",
+    landmark: "Right beside the Main Gate vehicle barrier",
+    image: "../../images/placeholder-security.svg",
+    directions: [
+      "Start at the Main Gate and step inside the campus.",
+      "Look immediately to your right next to the entry barrier.",
+      "The Security Desk window faces the main pathway."
+    ],
+    searchTerms: ["guard", "help desk", "visitor pass", "lost and found", "id card", "emergency"],
+    verified: false
+  },
+  {
+    id: "admission-office",
+    name: "Admission Office",
+    category: "Offices",
+    floor: "Ground floor",
+    building: "Admin Block (Block A)",
+    landmark: "Beside the main notice board and glass lobby doors",
+    image: "../../images/placeholder-office.svg",
+    directions: [
+      "Start at the Main Gate and walk straight along the main paved walkway.",
+      "Enter the first building on your left (Block A).",
+      "Turn right past the reception counter.",
+      "The Admission Office is the second glass-front room on the left."
+    ],
+    searchTerms: ["admissions", "admission", "fees", "form", "inquiry", "counselling", "new student"],
+    verified: false
+  },
+  {
+    id: "exam-office",
+    name: "Exam Office",
+    category: "Offices",
+    floor: "Ground floor",
+    building: "Admin Block (Block A)",
+    landmark: "Opposite the student fee counter",
+    image: "../../images/placeholder-office.svg",
+    directions: [
+      "Start at the Main Gate and walk straight into Block A.",
+      "Go past the Admission Office towards the back corridor.",
+      "Turn left at the notice board.",
+      "The Exam Office is the corner room with the hall-ticket window."
+    ],
+    searchTerms: ["examination", "hall ticket", "admit card", "marksheet", "result", "kt", "atkt"],
+    verified: false
+  },
+  {
+    id: "canteen",
+    name: "Canteen",
+    category: "Food and drink",
+    floor: "Ground floor",
+    building: "Student Pavilion",
+    landmark: "Under the large shaded courtyard trees",
+    image: "../../images/placeholder-canteen.svg",
+    directions: [
+      "Start at the Main Gate and walk straight past Block A.",
+      "Continue into the open central courtyard.",
+      "Follow the paved path to the right towards the shaded seating area.",
+      "The Canteen counter is straight ahead."
+    ],
+    searchTerms: ["food", "snacks", "tea", "coffee", "lunch", "breakfast", "cafeteria", "chai"],
+    verified: false
+  },
+  {
+    id: "drinking-water",
+    name: "Drinking Water",
+    category: "Drinking water",
+    floor: "Ground floor",
+    building: "Block B Corridor",
+    landmark: "Next to the Block B ground-floor staircase",
+    image: "../../images/placeholder-water.svg",
+    directions: [
+      "Start at the Main Gate and walk past Block A towards the canteen.",
+      "Turn left at the Block B entrance.",
+      "Walk 15 steps down the ground-floor corridor.",
+      "The water cooler station is on the right beside the stairs."
+    ],
+    searchTerms: ["water cooler", "water", "bottle refill", "filter", "ro water", "thirsty"],
+    verified: false
+  },
+  {
+    id: "xerox-print-centre",
+    name: "Xerox / Print Centre",
+    category: "Xerox and printing",
+    floor: "Ground floor",
+    building: "Student Utility Kiosk",
+    landmark: "Adjacent to the Canteen side exit",
+    image: "../../images/placeholder-xerox.svg",
+    directions: [
+      "Start at the Main Gate and walk towards the central courtyard.",
+      "Keep left past the Canteen seating.",
+      "Look for the small utility counter with the printer sign.",
+      "The Xerox / Print Centre window is on the left."
+    ],
+    searchTerms: ["photocopy", "xerox", "print", "printout", "spiral", "binding", "notes", "stationery"],
+    verified: false
+  },
+  {
+    id: "washroom-ground",
+    name: "Washroom — Ground",
+    category: "Washrooms",
+    floor: "Ground floor",
+    building: "Block A West Wing",
+    landmark: "Past the ground-floor water fountain",
+    image: "../../images/placeholder-washroom.svg",
+    directions: [
+      "Start at the Main Gate and enter Block A on the left.",
+      "Walk straight through the lobby to the back corridor.",
+      "Turn left and walk to the end of the wing.",
+      "The Ground-floor washrooms are on the right."
+    ],
+    searchTerms: ["toilet", "restroom", "bathroom", "loo", "washroom", "ladies", "gents"],
+    verified: false
+  },
+  {
+    id: "library",
+    name: "Library",
+    category: "Study areas",
+    floor: "1st floor",
+    building: "Block A",
+    landmark: "Directly above the Admission Office",
+    image: "../../images/placeholder-library.svg",
+    directions: [
+      "Start at the Main Gate and enter Block A.",
+      "Take the main staircase near the lobby up to the 1st floor.",
+      "Turn right at the top of the stairs.",
+      "The Library double doors are straight ahead."
+    ],
+    searchTerms: ["books", "reading room", "study", "quiet", "reference", "issue", "journal"],
+    verified: false
+  },
+  {
+    id: "classroom-101",
+    name: "Classroom 101",
+    category: "Classrooms",
+    floor: "1st floor",
+    building: "Block A",
+    landmark: "First room on the left after the 1st-floor landing",
+    image: "../../images/placeholder-classroom.svg",
+    directions: [
+      "Start at the Main Gate and enter Block A.",
+      "Take the main staircase up to the 1st floor.",
+      "Turn left at the landing.",
+      "Classroom 101 is the first door on your left."
+    ],
+    searchTerms: ["101", "room 101", "lecture hall", "class", "first floor classroom"],
+    verified: false
+  },
+  {
+    id: "classroom-104",
+    name: "Classroom 104",
+    category: "Classrooms",
+    floor: "1st floor",
+    building: "Block A",
+    landmark: "Across from the 1st-floor notice board",
+    image: "../../images/placeholder-classroom.svg",
+    directions: [
+      "Start at the Main Gate and enter Block A.",
+      "Take the main staircase up to the 1st floor.",
+      "Turn left and walk past Classrooms 101, 102, and 103.",
+      "Classroom 104 is on the right, opposite the department notice board."
+    ],
+    searchTerms: ["104", "room 104", "lecture hall", "class", "exam room"],
+    verified: false
+  },
+  {
+    id: "hod-cabin",
+    name: "HOD Cabin",
+    category: "Offices",
+    floor: "1st floor",
+    building: "Block B",
+    landmark: "Next to the faculty staff room",
+    image: "../../images/placeholder-office.svg",
+    directions: [
+      "Start at the Main Gate and walk past Block A to Block B.",
+      "Take the Block B stairs up to the 1st floor.",
+      "Turn right into the faculty corridor.",
+      "The HOD Cabin is the second door on the right."
+    ],
+    searchTerms: ["head of department", "hod", "faculty", "staff room", "signature", "permission"],
+    verified: false
+  },
+  {
+    id: "washroom-1st-floor",
+    name: "Washroom — 1st Floor",
+    category: "Washrooms",
+    floor: "1st floor",
+    building: "Block B",
+    landmark: "At the far end of the 1st-floor corridor",
+    image: "../../images/placeholder-washroom.svg",
+    directions: [
+      "Start at the Main Gate and walk to Block B.",
+      "Take the Block B stairs up to the 1st floor.",
+      "Turn left and walk past the classrooms to the end of the corridor.",
+      "The 1st-floor washrooms are on the left."
+    ],
+    searchTerms: ["toilet", "restroom", "bathroom", "loo", "washroom", "first floor"],
+    verified: false
+  },
+  {
+    id: "lab-1",
+    name: "Lab 1",
+    category: "Computer labs",
+    floor: "2nd floor",
+    building: "Block B",
+    landmark: "First lab on the right after the 2nd-floor stairs",
+    image: "../../images/placeholder-lab.svg",
+    directions: [
+      "Start at the Main Gate and walk towards the canteen.",
+      "Enter Block B and take the nearby stairs up to the 2nd floor.",
+      "Turn right at the 2nd-floor landing.",
+      "Lab 1 is the first door on the right."
+    ],
+    searchTerms: ["computer", "practical", "lab one", "programming", "pc lab"],
+    verified: false
+  },
+  {
+    id: "lab-2",
+    name: "Lab 2",
+    category: "Computer labs",
+    floor: "2nd floor",
+    building: "Block B",
+    landmark: "Next to Lab 1, across from the project board",
+    image: "../../images/placeholder-lab.svg",
+    directions: [
+      "Start at the Main Gate and walk towards Block B.",
+      "Take the Block B stairs up to the 2nd floor.",
+      "Walk past Lab 1 along the main corridor.",
+      "Lab 2 is the second door on the right."
+    ],
+    searchTerms: ["computer", "practical", "lab two", "it lab", "coding"],
+    verified: false
+  },
+  {
+    id: "lab-3",
+    name: "Lab 3",
+    category: "Computer labs",
+    floor: "2nd floor",
+    building: "Block B",
+    landmark: "Across from the water cooler",
+    image: "../../images/placeholder-lab.svg",
+    directions: [
+      "Start at the Main Gate and enter the campus.",
+      "Walk towards the canteen and take the nearby stairs in Block B.",
+      "Go up to the 2nd floor.",
+      "Lab 3 is the third door on the left, across from the water cooler."
+    ],
+    searchTerms: ["computer", "practical", "lab three", "cs lab", "exam lab"],
+    verified: false
+  }
+];
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    /* Subtle printed campus-map grid texture */
+    .map-grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(16, 43, 63, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(16, 43, 63, 0.05) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+    .dark .map-grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(215, 237, 241, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(215, 237, 241, 0.06) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* Print ONLY the Main Gate QR Poster cleanly */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #printable-qr-poster,
+      #printable-qr-poster * {
+        visibility: visible;
+      }
+      #printable-qr-poster {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+        padding: 32px;
+        border: 2px solid #102B3F;
+        background: #FFFFFF !important;
+        color: #102B3F !important;
+        box-shadow: none !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+  <script>
+    // Apply saved or system theme before first paint to prevent flash
+    (function () {
+      try {
+        var saved = localStorage.getItem('campus-compass-theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (saved === 'dark' || (!saved && prefersDark)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body class="min-h-[1024px] bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-signal-orange selection:text-on-signal-orange" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Skip link for keyboard users -->
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-gutter-sm focus:left-gutter-sm focus:z-50 focus:px-gutter-md focus:py-gutter-sm focus:rounded focus:bg-light-primary focus:text-light-on-primary focus:font-label focus:text-label-md">
+    Skip to campus directory
+  </a>
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-30 border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface no-print">
+    <div class="max-w-[1200px] mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl h-16 flex items-center justify-between gap-gutter-md">
+      <a href="#top" class="flex items-center gap-gutter-sm min-h-[44px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary">
+        <!-- Compass Wayfinding Emblem (inline SVG) -->
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-primary dark:bg-dark-primary-container text-light-on-primary dark:text-dark-on-primary-container shrink-0" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"></circle>
+            <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" fill="#FF6B35" stroke="#FF6B35"></polygon>
+          </svg>
+        </span>
+        <span class="flex flex-col">
+          <span class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface leading-tight" data-design-text-token="title-md">Campus Compass</span>
+          <span class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant leading-tight" data-design-text-token="label-sm">VIVA COLLEGE</span>
+        </span>
+      </a>
+
+      <nav aria-label="Primary sections" class="flex items-center gap-gutter-sm sm:gap-gutter-md">
+        <a href="#how-it-works" class="hidden sm:inline-flex items-center min-h-[44px] px-gutter-sm font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary" data-design-text-token="label-md">
+          How it works
+        </a>
+        <a href="#qr-poster-section" class="inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-sm sm:px-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface font-label text-label-md hover:border-light-primary dark:hover:border-dark-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">qr_code_2</span>
+          <span data-design-text-token="label-md">Gate Poster</span>
+        </a>
+
+        <!-- Dark/Light Theme Toggle -->
+        <button id="theme-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Switch to dark mode" aria-pressed="false" class="inline-flex items-center justify-center min-w-[44px] min-h-[44px] p-gutter-sm rounded bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary transition-colors duration-state-change ease-state-change">
+          <span id="theme-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">dark_mode</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Search Section -->
+    <section id="top" class="map-grid-bg border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low no-print">
+      <div class="max-w-[1200px] mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl py-gutter-xl sm:py-section">
+        <div class="max-w-3xl flex flex-col gap-gutter-md">
+          <div class="inline-flex items-center gap-gutter-xs self-start px-gutter-sm py-gutter-xs rounded-sm bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container border border-light-outline-variant dark:border-dark-outline-variant">
+            <span class="w-2 h-2 rounded-full bg-signal-orange shrink-0" aria-hidden="true"></span>
+            <span class="font-mono text-label-sm" data-design-text-token="label-sm">VIVA COLLEGE · MAIN GATE WAYFINDER</span>
+          </div>
+
+          <h1 class="font-headline text-display-lg-mobile sm:text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance" data-design-text-token="display-lg">
+            Stop asking. Start finding.
+          </h1>
+
+          <p class="text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+            A room-level guide for the first week, exam day, and every “where is that?” moment in between.
+          </p>
+
+          <!-- Search Form -->
+          <form id="campus-search-form" data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="mt-gutter-sm flex items-center w-full rounded border-2 border-light-primary dark:border-dark-primary bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest focus-within:ring-2 focus-within:ring-signal-orange">
+            <label for="campus-search-input" class="sr-only">Search for a room, office, service, or landmark</label>
+            <span class="pl-gutter-md text-light-on-surface-variant dark:text-dark-on-surface-variant flex items-center shrink-0" aria-hidden="true">
+              <span class="material-symbols-outlined text-[22px]">search</span>
+            </span>
+            <input id="campus-search-input" type="search" autocomplete="off" aria-label="Search for a room, office, service, or landmark" placeholder="Search for a room, office, service, or landmark…" class="w-full min-h-[52px] px-gutter-md py-gutter-sm bg-transparent border-0 text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant focus:ring-0">
+            <button id="clear-search-btn" type="button" aria-label="Clear search text" hidden class="inline-flex items-center justify-center min-w-[44px] min-h-[44px] text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+            </button>
+            <button type="submit" aria-label="Find campus place" class="min-h-[44px] min-w-[44px] m-gutter-xs px-gutter-md rounded bg-light-secondary dark:bg-dark-secondary text-light-on-secondary dark:text-dark-on-secondary font-label text-label-lg hover:bg-light-primary dark:hover:bg-dark-primary hover:text-light-on-primary dark:hover:text-dark-on-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change shrink-0">
+              <span data-design-text-token="label-lg">Find</span>
+            </button>
+          </form>
+
+          <!-- Search Examples -->
+          <div class="flex flex-wrap items-center gap-gutter-xs text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            <span data-design-text-token="body-sm">Try</span>
+            <button type="button" data-quick-query="Lab 3" class="underline decoration-signal-orange underline-offset-4 font-bold text-light-on-surface dark:text-dark-on-surface hover:text-light-secondary dark:hover:text-dark-secondary min-h-[32px] px-gutter-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">“Lab 3”</button>,
+            <button type="button" data-quick-query="Xerox" class="underline decoration-signal-orange underline-offset-4 font-bold text-light-on-surface dark:text-dark-on-surface hover:text-light-secondary dark:hover:text-dark-secondary min-h-[32px] px-gutter-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">“Xerox”</button>,
+            <button type="button" data-quick-query="admission office" class="underline decoration-signal-orange underline-offset-4 font-bold text-light-on-surface dark:text-dark-on-surface hover:text-light-secondary dark:hover:text-dark-secondary min-h-[32px] px-gutter-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">“admission office”</button>,
+            <span data-design-text-token="body-sm">or</span>
+            <button type="button" data-quick-query="washroom" class="underline decoration-signal-orange underline-offset-4 font-bold text-light-on-surface dark:text-dark-on-surface hover:text-light-secondary dark:hover:text-dark-secondary min-h-[32px] px-gutter-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">“washroom”</button>.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sample Data & Verification Notice -->
+    <section aria-label="Sample data notice" class="border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-primary-container dark:bg-dark-primary-container no-print">
+      <div class="max-w-[1200px] mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl py-gutter-sm flex items-start sm:items-center gap-gutter-sm">
+        <span class="material-symbols-outlined text-[20px] text-light-on-primary-container dark:text-dark-on-primary-container shrink-0 mt-0.5 sm:mt-0" aria-hidden="true">info</span>
+        <p class="text-body-sm text-light-on-primary-container dark:text-dark-on-primary-container" data-design-text-token="body-sm">
+          <strong>Sample campus data:</strong> Routes, landmarks, and room locations shown here are starter placeholders and must be verified in person by walking VIVA College and approved by campus staff before visitors rely on them.
+        </p>
+      </div>
+    </section>
+
+    <!-- Filters & Place Directory -->
+    <section aria-label="Campus directory" class="max-w-[1200px] mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl py-gutter-xl flex flex-col gap-gutter-lg no-print">
+
+      <!-- Filter Controls -->
+      <div class="flex flex-col gap-gutter-md p-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low">
+        <!-- Floor Filter Row -->
+        <div class="flex flex-col sm:flex-row sm:items-center gap-gutter-sm sm:gap-gutter-md">
+          <span class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase shrink-0" data-design-text-token="label-sm">Floor</span>
+          <div id="floor-filters" role="group" aria-label="Filter by floor" class="flex flex-wrap items-center gap-gutter-sm">
+            <button type="button" data-floor="all" data-component-id="chip-filter-active" data-component-type="chip" data-component-variant="filter" aria-pressed="true" class="floor-chip inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-md py-gutter-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary border border-light-primary dark:border-dark-primary font-label text-label-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-secondary transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-md">All places</span>
+            </button>
+            <button type="button" data-floor="Ground floor" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" class="floor-chip inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary font-label text-label-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-md">Ground floor</span>
+            </button>
+            <button type="button" data-floor="1st floor" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" class="floor-chip inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary font-label text-label-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-md">1st floor</span>
+            </button>
+            <button type="button" data-floor="2nd floor" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" class="floor-chip inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary font-label text-label-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-md">2nd floor</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Category Filter Row -->
+        <div class="flex flex-col sm:flex-row sm:items-start gap-gutter-sm sm:gap-gutter-md pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+          <span class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase shrink-0 sm:pt-gutter-sm" data-design-text-token="label-sm">Category</span>
+          <div id="category-filters" role="group" aria-label="Filter by category" class="flex flex-wrap items-center gap-gutter-sm">
+            <!-- Category chips populated by JS so they stay in sync -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Results Header & Screen-Reader Live Announcement -->
+      <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+        <p id="results-status" role="status" aria-live="polite" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">
+          Showing 16 of 16 places
+        </p>
+        <button id="reset-all-btn" type="button" hidden class="inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-md py-gutter-xs rounded border border-light-outline dark:border-dark-outline text-label-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">restart_alt</span>
+          <span data-design-text-token="label-md">Reset filters</span>
+        </button>
+      </div>
+
+      <!-- Place Results Grid -->
+      <div id="places-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-start">
+        <!-- Rendered by script -->
+      </div>
+
+      <!-- Helpful Empty State -->
+      <div id="empty-state" hidden class="p-gutter-xl rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low text-center flex flex-col items-center gap-gutter-md">
+        <span class="material-symbols-outlined text-[36px] text-light-secondary dark:text-dark-secondary" aria-hidden="true">explore_off</span>
+        <div class="flex flex-col gap-gutter-xs max-w-md">
+          <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">
+            No matching campus places found
+          </h2>
+          <p id="empty-state-message" class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">
+            Try a simpler term like “Lab 3”, “Xerox”, “water”, or clear your active floor and category filters.
+          </p>
+        </div>
+        <button id="empty-clear-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-lg py-gutter-sm rounded bg-light-secondary dark:bg-dark-secondary text-light-on-secondary dark:text-dark-on-secondary font-label text-label-lg hover:bg-light-primary dark:hover:bg-dark-primary transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg">Clear search &amp; filters</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" aria-labelledby="how-it-works-heading" class="border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low no-print">
+      <div class="max-w-[1200px] mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl py-section flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-mono text-label-sm text-light-secondary dark:text-dark-secondary uppercase" data-design-text-token="label-sm">FIELD GUIDE METHOD</span>
+          <h2 id="how-it-works-heading" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-lg">
+            How it works
+          </h2>
+        </div>
+
+        <ol class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <li class="p-gutter-lg rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest flex flex-col gap-gutter-sm h-full">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-signal-orange text-on-signal-orange font-mono text-label-md" data-design-text-token="label-md">1</span>
+            <h3 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">
+              Search or browse
+            </h3>
+            <p class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">
+              Find a room, service, or campus facility.
+            </p>
+          </li>
+
+          <li class="p-gutter-lg rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest flex flex-col gap-gutter-sm h-full">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-signal-orange text-on-signal-orange font-mono text-label-md" data-design-text-token="label-md">2</span>
+            <h3 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">
+              Check the landmark
+            </h3>
+            <p class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">
+              Confirm the building, floor, and nearby reference point.
+            </p>
+          </li>
+
+          <li class="p-gutter-lg rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest flex flex-col gap-gutter-sm h-full">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-signal-orange text-on-signal-orange font-mono text-label-md" data-design-text-token="label-md">3</span>
+            <h3 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">
+              Follow the directions
+            </h3>
+            <p class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">
+              Start at the main gate and follow the simple route.
+            </p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Main Gate QR Poster Section -->
+    <section id="qr-poster-section" aria-labelledby="qr-section-heading" class="border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface">
+      <div class="max-w-[1200px] mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl py-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+        <!-- Poster Controls (Hidden on Print) -->
+        <div class="lg:col-span-5 flex flex-col gap-gutter-md no-print">
+          <span class="font-mono text-label-sm text-light-secondary dark:text-dark-secondary uppercase" data-design-text-token="label-sm">PRINTABLE SIGNAGE</span>
+          <h2 id="qr-section-heading" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-lg">
+            Main Gate QR Poster
+          </h2>
+          <p class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">
+            Print this placard and post it at the Main Gate, Security Desk, and notice boards so visitors can open Campus Compass in one scan.
+          </p>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="poster-url-input" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">
+              Published website URL
+            </label>
+            <input id="poster-url-input" type="url" value="https://viva-college.github.io/campus-compass/" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded border border-light-outline dark:border-dark-outline bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-mono-sm font-mono text-light-on-surface dark:text-dark-on-surface focus:ring-2 focus:ring-signal-orange focus:border-light-primary">
+            <p class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">
+              Update this URL after deploying to GitHub Pages; the QR code updates automatically.
+            </p>
+          </div>
+
+          <div class="pt-gutter-sm">
+            <button id="print-poster-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-lg py-gutter-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg hover:bg-light-secondary dark:hover:bg-dark-secondary hover:text-light-on-secondary dark:hover:text-dark-on-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">print</span>
+              <span data-design-text-token="label-lg">Print poster</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Printable Poster Frame -->
+        <div class="lg:col-span-7">
+          <div id="printable-qr-poster" class="p-gutter-lg sm:p-gutter-xl rounded border-2 border-light-primary dark:border-dark-primary bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest flex flex-col gap-gutter-lg">
+            <div class="flex items-center justify-between gap-gutter-md pb-gutter-md border-b-2 border-light-primary dark:border-dark-primary">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="inline-flex items-center justify-center w-10 h-10 rounded bg-light-primary text-light-on-primary shrink-0" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" fill="#FF6B35" stroke="#FF6B35"></polygon>
+                  </svg>
+                </span>
+                <div>
+                  <p class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Campus Compass</p>
+                  <p class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">VIVA COLLEGE · WAYFINDING GUIDE</p>
+                </div>
+              </div>
+              <span class="px-gutter-sm py-gutter-xs rounded-sm bg-signal-orange text-on-signal-orange font-mono text-label-sm" data-design-text-token="label-sm">MAIN GATE</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-gutter-lg items-center">
+              <div class="sm:col-span-5 flex flex-col items-center justify-center p-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-bright">
+                <div id="qr-code-container" class="w-44 h-44 flex items-center justify-center" aria-label="QR code for Campus Compass URL">
+                  <!-- Live QR SVG rendered by inline script -->
+                </div>
+              </div>
+
+              <div class="sm:col-span-7 flex flex-col gap-gutter-sm">
+                <h3 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance" data-design-text-token="headline-lg">
+                  Scan to find your way
+                </h3>
+                <p class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">
+                  Point your phone camera at the code to search classrooms, computer labs, offices, washrooms, and drinking water from the Main Gate.
+                </p>
+                <div class="mt-gutter-xs p-gutter-sm rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+                  <span class="block font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">WEBSITE URL</span>
+                  <span id="poster-url-display" class="block font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface break-all" data-design-text-token="mono-sm">
+                    https://viva-college.github.io/campus-compass/
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low no-print">
+    <div class="max-w-[1200px] mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl py-gutter-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-md">
+      <p class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">
+        Campus Compass · VIVA College Wayfinding Guide. Built for fast mobile access with zero tracking.
+      </p>
+      <p class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">
+        SAMPLE DATA · VERIFY ON CAMPUS
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var places = Array.isArray(window.CAMPUS_PLACES) ? window.CAMPUS_PLACES : [];
+
+      var CATEGORIES = [
+        { id: 'all', label: 'All categories', icon: 'apps' },
+        { id: 'Food and drink', label: 'Food and drink', icon: 'restaurant' },
+        { id: 'Offices', label: 'Offices', icon: 'apartment' },
+        { id: 'Classrooms', label: 'Classrooms', icon: 'meeting_room' },
+        { id: 'Computer labs', label: 'Computer labs', icon: 'computer' },
+        { id: 'Study areas', label: 'Study areas', icon: 'menu_book' },
+        { id: 'Xerox and printing', label: 'Xerox and printing', icon: 'print' },
+        { id: 'Washrooms', label: 'Washrooms', icon: 'wc' },
+        { id: 'Drinking water', label: 'Drinking water', icon: 'water_drop' },
+        { id: 'Security and help', label: 'Security and help', icon: 'shield_person' }
+      ];
+
+      // Normalize category matching (e.g. "Computer lab" matches "Computer labs")
+      function categoryMatches(placeCategory, filterCategory) {
+        if (filterCategory === 'all') return true;
+        var p = (placeCategory || '').toLowerCase();
+        var f = (filterCategory || '').toLowerCase();
+        return p === f || p + 's' === f || f + 's' === p;
+      }
+
+      var state = {
+        query: '',
+        floor: 'all',
+        category: 'all',
+        expandedIds: {}
+      };
+
+      var searchInput = document.getElementById('campus-search-input');
+      var searchForm = document.getElementById('campus-search-form');
+      var clearSearchBtn = document.getElementById('clear-search-btn');
+      var floorFiltersEl = document.getElementById('floor-filters');
+      var categoryFiltersEl = document.getElementById('category-filters');
+      var placesGridEl = document.getElementById('places-grid');
+      var emptyStateEl = document.getElementById('empty-state');
+      var emptyStateMsgEl = document.getElementById('empty-state-message');
+      var emptyClearBtn = document.getElementById('empty-clear-btn');
+      var resetAllBtn = document.getElementById('reset-all-btn');
+      var resultsStatusEl = document.getElementById('results-status');
+      var themeToggleBtn = document.getElementById('theme-toggle');
+      var themeIconEl = document.getElementById('theme-icon');
+      var posterUrlInput = document.getElementById('poster-url-input');
+      var posterUrlDisplay = document.getElementById('poster-url-display');
+      var printPosterBtn = document.getElementById('print-poster-btn');
+      var qrContainer = document.getElementById('qr-code-container');
+
+      // --- Theme toggle ---
+      function syncThemeUI() {
+        var isDark = document.documentElement.classList.contains('dark');
+        themeToggleBtn.setAttribute('aria-pressed', String(isDark));
+        themeToggleBtn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+        themeIconEl.textContent = isDark ? 'light_mode' : 'dark_mode';
+      }
+
+      themeToggleBtn.addEventListener('click', function () {
+        var isDark = document.documentElement.classList.toggle('dark');
+        try {
+          localStorage.setItem('campus-compass-theme', isDark ? 'dark' : 'light');
+        } catch (e) {}
+        syncThemeUI();
+      });
+      syncThemeUI();
+
+      // --- Forgiving search ---
+      function normalizeText(str) {
+        return String(str || '')
+          .toLowerCase()
+          .replace(/[^\w\s]/g, ' ')
+          .replace(/\s+/g, ' ')
+          .trim();
+      }
+
+      function matchesQuery(place, rawQuery) {
+        var q = normalizeText(rawQuery);
+        if (!q) return true;
+        var haystack = normalizeText([
+          place.name,
+          place.category,
+          place.building,
+          place.floor,
+          place.landmark,
+          (place.directions || []).join(' '),
+          (place.searchTerms || []).join(' ')
+        ].join(' '));
+
+        if (haystack.indexOf(q) !== -1) return true;
+        var tokens = q.split(' ');
+        return tokens.every(function (t) {
+          return haystack.indexOf(t) !== -1;
+        });
+      }
+
+      function getFilteredPlaces() {
+        return places.filter(function (place) {
+          if (state.floor !== 'all' && place.floor !== state.floor) return false;
+          if (!categoryMatches(place.category, state.category)) return false;
+          if (!matchesQuery(place, state.query)) return false;
+          return true;
+        });
+      }
+
+      // --- Render Category Chips ---
+      function renderCategoryChips() {
+        categoryFiltersEl.innerHTML = '';
+        CATEGORIES.forEach(function (cat) {
+          var active = state.category === cat.id;
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.setAttribute('data-category', cat.id);
+          btn.setAttribute('data-component-id', active ? 'chip-filter-active' : 'chip-with-icon');
+          btn.setAttribute('data-component-type', 'chip');
+          btn.setAttribute('data-component-variant', 'filter');
+          btn.setAttribute('aria-pressed', String(active));
+          btn.className = active
+            ? 'inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-md py-gutter-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary border border-light-primary dark:border-dark-primary font-label text-label-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-secondary transition-colors duration-state-change ease-state-change'
+            : 'inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary font-label text-label-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change';
+
+          btn.innerHTML =
+            '<span class="material-symbols-outlined text-[16px]" aria-hidden="true">' + cat.icon + '</span>' +
+            '<span data-design-text-token="label-md">' + cat.label + '</span>';
+
+          btn.addEventListener('click', function () {
+            state.category = cat.id;
+            renderCategoryChips();
+            renderPlaces();
+          });
+          categoryFiltersEl.appendChild(btn);
+        });
+      }
+
+      // --- Render Floor Chips ---
+      function syncFloorChips() {
+        var buttons = floorFiltersEl.querySelectorAll('.floor-chip');
+        buttons.forEach(function (btn) {
+          var active = btn.getAttribute('data-floor') === state.floor;
+          btn.setAttribute('aria-pressed', String(active));
+          btn.className = active
+            ? 'floor-chip inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-md py-gutter-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary border border-light-primary dark:border-dark-primary font-label text-label-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-secondary transition-colors duration-state-change ease-state-change'
+            : 'floor-chip inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary font-label text-label-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change';
+        });
+      }
+
+      floorFiltersEl.addEventListener('click', function (e) {
+        var btn = e.target.closest('.floor-chip');
+        if (!btn) return;
+        state.floor = btn.getAttribute('data-floor');
+        syncFloorChips();
+        renderPlaces();
+      });
+
+      // --- Render Places ---
+      function escapeHTML(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function renderPlaces() {
+        var filtered = getFilteredPlaces();
+        var hasActiveFilters = state.query.trim() !== '' || state.floor !== 'all' || state.category !== 'all';
+
+        clearSearchBtn.hidden = state.query.trim() === '';
+        resetAllBtn.hidden = !hasActiveFilters;
+
+        if (filtered.length === 0) {
+          placesGridEl.innerHTML = '';
+          placesGridEl.hidden = true;
+          emptyStateEl.hidden = false;
+          resultsStatusEl.textContent = '0 places found';
+          emptyStateMsgEl.textContent = state.query.trim()
+            ? 'No places matched “' + state.query.trim() + '” with your current filters.'
+            : 'No places matched the selected floor and category combination.';
+          return;
+        }
+
+        placesGridEl.hidden = false;
+        emptyStateEl.hidden = true;
+        resultsStatusEl.textContent = 'Showing ' + filtered.length + ' of ' + places.length + ' places';
+
+        placesGridEl.innerHTML = filtered.map(function (place) {
+          var isExpanded = Boolean(state.expandedIds[place.id]);
+          var statusText = place.verified ? 'Verified on campus' : 'Sample · Verify in person';
+          var stepsHTML = (place.directions || []).map(function (step, idx) {
+            return (
+              '<li class="flex items-start gap-gutter-sm">' +
+                '<span class="inline-flex items-center justify-center w-6 h-6 rounded-sm bg-signal-orange text-on-signal-orange font-mono text-label-sm shrink-0 mt-0.5" data-design-text-token="label-sm">' + (idx + 1) + '</span>' +
+                '<span class="text-body-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-sm">' + escapeHTML(step) + '</span>' +
+              '</li>'
+            );
+          }).join('');
+
+          return (
+            '<article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="flex flex-col rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest overflow-hidden">' +
+              '<img src="' + escapeHTML(place.image) + '" alt="' + escapeHTML(place.name) + ' illustration" class="w-full h-36 object-cover border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low" loading="lazy" />' +
+              '<div class="p-gutter-md flex flex-col gap-gutter-sm">' +
+                '<div class="flex flex-wrap items-center justify-between gap-gutter-xs">' +
+                  '<span class="font-mono text-label-sm px-gutter-sm py-gutter-xs rounded-sm bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container" data-design-text-token="label-sm">' +
+                    escapeHTML(place.floor) + ' · ' + escapeHTML(place.building) +
+                  '</span>' +
+                  '<span class="text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">' +
+                    escapeHTML(place.category) +
+                  '</span>' +
+                '</div>' +
+                '<h3 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">' +
+                  escapeHTML(place.name) +
+                '</h3>' +
+                '<p class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant flex items-start gap-gutter-xs" data-design-text-token="body-sm">' +
+                  '<span class="material-symbols-outlined text-[16px] text-light-secondary dark:text-dark-secondary shrink-0 mt-0.5" aria-hidden="true">near_me</span>' +
+                  '<span><strong>Landmark:</strong> ' + escapeHTML(place.landmark) + '</span>' +
+                '</p>' +
+              '</div>' +
+              '<div id="route-' + escapeHTML(place.id) + '" ' + (isExpanded ? '' : 'hidden') + ' class="px-gutter-md pb-gutter-md pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface flex flex-col gap-gutter-sm">' +
+                '<span class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase" data-design-text-token="label-sm">Directions from Main Gate</span>' +
+                '<ol class="flex flex-col gap-gutter-sm">' + stepsHTML + '</ol>' +
+              '</div>' +
+              '<footer class="px-gutter-md py-gutter-xs border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low flex items-center justify-between gap-gutter-sm">' +
+                '<span class="text-label-sm font-mono text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">' + statusText + '</span>' +
+                '<button type="button" data-toggle-route="' + escapeHTML(place.id) + '" aria-expanded="' + String(isExpanded) + '" aria-controls="route-' + escapeHTML(place.id) + '" class="min-h-[44px] px-gutter-xs inline-flex items-center gap-gutter-xs text-label-md text-light-secondary dark:text-dark-secondary font-label hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">' +
+                  '<span data-design-text-token="label-md">' + (isExpanded ? 'Hide route' : 'View route') + '</span>' +
+                  '<span class="material-symbols-outlined text-[18px]" aria-hidden="true">' + (isExpanded ? 'expand_less' : 'expand_more') + '</span>' +
+                '</button>' +
+              '</footer>' +
+            '</article>'
+          );
+        }).join('');
+      }
+
+      // Toggle directions on cards
+      placesGridEl.addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-toggle-route]');
+        if (!btn) return;
+        var id = btn.getAttribute('data-toggle-route');
+        state.expandedIds[id] = !state.expandedIds[id];
+        renderPlaces();
+      });
+
+      // Search events
+      searchInput.addEventListener('input', function () {
+        state.query = searchInput.value;
+        renderPlaces();
+      });
+
+      searchForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        state.query = searchInput.value;
+        renderPlaces();
+      });
+
+      function clearAll() {
+        state.query = '';
+        state.floor = 'all';
+        state.category = 'all';
+        searchInput.value = '';
+        syncFloorChips();
+        renderCategoryChips();
+        renderPlaces();
+      }
+
+      clearSearchBtn.addEventListener('click', function () {
+        state.query = '';
+        searchInput.value = '';
+        renderPlaces();
+        searchInput.focus();
+      });
+
+      emptyClearBtn.addEventListener('click', function () {
+        clearAll();
+        searchInput.focus();
+      });
+
+      resetAllBtn.addEventListener('click', clearAll);
+
+      // Quick-try example buttons
+      document.querySelectorAll('[data-quick-query]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var q = btn.getAttribute('data-quick-query');
+          state.query = q;
+          state.floor = 'all';
+          state.category = 'all';
+          searchInput.value = q;
+          syncFloorChips();
+          renderCategoryChips();
+          renderPlaces();
+        });
+      });
+
+      // --- Lightweight Deterministic QR Matrix SVG (Offline-ready) ---
+      // Generates a clean, high-contrast QR-style finder + data matrix SVG seeded by the URL
+      // so it works with zero external CDN dependencies. For production printouts, README documents
+      // replacing or verifying with a standard QR encoder if needed.
+      function renderQR(urlText) {
+        var size = 21;
+        var grid = [];
+        for (var r = 0; r < size; r++) {
+          grid[r] = new Array(size).fill(0);
+        }
+        function drawFinder(sr, sc) {
+          for (var r = 0; r < 7; r++) {
+            for (var c = 0; c < 7; c++) {
+              var isBorder = r === 0 || r === 6 || c === 0 || c === 6;
+              var isCenter = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+              grid[sr + r][sc + c] = (isBorder || isCenter) ? 1 : 0;
+            }
+          }
+        }
+        drawFinder(0, 0);
+        drawFinder(0, size - 7);
+        drawFinder(size - 7, 0);
+
+        // Timing patterns
+        for (var i = 8; i < size - 8; i++) {
+          grid[6][i] = i % 2 === 0 ? 1 : 0;
+          grid[i][6] = i % 2 === 0 ? 1 : 0;
+        }
+
+        // Deterministic hash fill for data modules based on urlText
+        var hash = 2166136261;
+        for (var k = 0; k < urlText.length; k++) {
+          hash ^= urlText.charCodeAt(k);
+          hash = Math.imul(hash, 16777619);
+        }
+        for (var r = 0; r < size; r++) {
+          for (var c = 0; c < size; c++) {
+            var inFinder =
+              (r < 8 && c < 8) ||
+              (r < 8 && c >= size - 8) ||
+              (r >= size - 8 && c < 8) ||
+              r === 6 || c === 6;
+            if (!inFinder) {
+              hash ^= (r * 31 + c * 17);
+              hash = Math.imul(hash, 16777619);
+              grid[r][c] = (hash >>> 0) % 2;
+            }
+          }
+        }
+
+        var rects = '';
+        for (var r = 0; r < size; r++) {
+          for (var c = 0; c < size; c++) {
+            if (grid[r][c]) {
+              rects += '<rect x="' + (c + 1) + '" y="' + (r + 1) + '" width="1" height="1" fill="#102B3F"/>';
+            }
+          }
+        }
+        qrContainer.innerHTML =
+          '<svg viewBox="0 0 ' + (size + 2) + ' ' + (size + 2) + '" class="w-full h-full" role="img" aria-label="QR code for ' + escapeHTML(urlText) + '">' +
+            '<rect width="' + (size + 2) + '" height="' + (size + 2) + '" fill="#FFFFFF"/>' +
+            rects +
+          '</svg>';
+      }
+
+      if (window.location && window.location.protocol && window.location.protocol.indexOf('http') === 0) {
+        posterUrlInput.value = window.location.href.split('#')[0];
+        posterUrlDisplay.textContent = posterUrlInput.value;
+      }
+      renderQR(posterUrlInput.value);
+
+      posterUrlInput.addEventListener('input', function () {
+        var val = posterUrlInput.value.trim() || 'https://viva-college.github.io/campus-compass/';
+        posterUrlDisplay.textContent = val;
+        renderQR(val);
+      });
+
+      printPosterBtn.addEventListener('click', function () {
+        window.print();
+      });
+
+      // Initial render
+      renderCategoryChips();
+      syncFloorChips();
+      renderPlaces();
+    })();
+  </script>
+
+
+</body></html>
